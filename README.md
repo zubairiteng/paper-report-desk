@@ -2,10 +2,10 @@
 
 Open index.html directly in a modern browser or serve it as a static site. No build, app server, tracking, remote dependencies or account setup. An independent manual organizer for authorized instructors.
 
-1. Select or drop one paper PDF per case. Use the case menu to switch papers.
+1. Select or drop one paper PDF per case. Confirm your plan and click Open Turnitin to sign in separately. The PDF stays here. Manage papers lets you add or switch papers.
 2. Follow the [official Quick Submit instructions](https://guides.turnitin.com/hc/en-us/articles/22046016193165-Quick-submit). Select every available database and explicitly select No Repository. Stop if unavailable. Upload directly on Turnitin and confirm manually, then record that action here.
 3. The timer is advisory. Check your inbox on Turnitin manually. Download the Similarity and AI writing reports there and select each in the correct slot. If unavailable, mark AI unavailable. Choosing another file replaces that slot.
-4. Export the ZIP. The original is excluded unless checked. Compose opens your mail client. Manually attach the archive and verify the recipient and permission to share.
+4. Export the ZIP. The original is excluded unless checked. Under Original paper & email, Compose opens your mail client. Manually attach the archive and verify the recipient and permission to share.
 
 ## Privacy and limits
 
