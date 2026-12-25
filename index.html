@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Paper Report Desk</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1000px;padding:0 5% 60px;background:#f4f6f3;color:#172f34;font:16px/1.55 system-ui}header,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding:22px 0;border-bottom:1px solid #ccd8d3}small,summary{color:#14665c;font-weight:650}h1{font:normal clamp(34px,5vw,54px) Georgia;margin:35px 0 0;letter-spacing:-1px}p{color:#496165;margin:10px 0 20px}section,aside{background:white;border:1px solid #d7e1dd;border-radius:18px;padding:clamp(16px,3vw,30px);margin:18px 0;box-shadow:0 5px 12px #19393805}aside{background:#16383c;color:white}h2{font-size:20px;margin:0 0 14px}i{font: bold 13px monospace;background:#e4f4ee;color:#126057;padding:7px;border-radius:8px;margin-right:10px}button,select,.pick{font:inherit;font-weight:600;cursor:pointer;border:0;border-radius:10px;padding:11px 16px;background:#10685e;color:white;max-width:100%}button:disabled{background:#dde4e3;color:#566968;cursor:default}select,#remove{background:#eff6f3;color:#174345}a{color:#11665d;font-weight:600}label{display:block;margin:14px 0}input{accent-color:#12695f;max-width:100%;font:inherit}input[type=checkbox]{width:18px;height:18px;vertical-align:middle}#drop{padding:30px 10px;text-align:center;border:2px dashed #7faca3;background:#f1faf6;border-radius:12px}#drop.over{background:#ccefe2}#drop label{display:inline-block}#paper{position:absolute;opacity:0;width:1px}#drop:focus-within{outline:3px solid orange}#status{display:block;color:#a7efd7;margin-top:15px}#error{position:sticky;top:5px;background:#ffe4dd;color:#852f1a;border-radius:10px}#error:not(:empty){padding:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}.grid label{background:#f4f7f6;padding:15px;border-radius:12px;overflow-wrap:anywhere}.grid input{display:block;margin:12px 0;font-size:14px}footer{font-size:14px;color:#506564}summary{cursor:pointer}
+</style>
+<header><b>▤ &nbsp; Paper Report Desk</b><small>● &nbsp; Local session</small></header>
+<h1>From paper to report pack</h1>
+<p>Track manual submissions and collect your downloaded PDFs. Files stay in this tab. Reloading or closing clears all cases.</p>
+<div id="error" role="alert"></div>
+<section><h2><i>01</i> Add a paper</h2>
+<div id="drop"><strong>Drop a paper PDF here</strong><br><label class="pick" for="paper">Choose PDF</label><input id="paper" type="file" accept=".pdf"><br><small>One case per paper · 50 MB per file</small></div></section>
+<main hidden>
+<aside><nav><select aria-label="Active paper" id="cases"></select><button id="remove">Clear case</button></nav><strong id="status" role="status"></strong><div id="clock"></div></aside>
+<section><h2><i>02</i> Quick Submit checklist</h2>
+<nav><a href="https://www.turnitin.com/login_page.asp" target="_blank" rel="noopener">Sign in to Turnitin ↗</a><a href="https://guides.turnitin.com/hc/en-us/articles/22046016193165-Quick-submit" target="_blank" rel="noopener">Quick Submit guide ↗</a></nav>
+<p>In your authorized instructor account, open Quick Submit → Submit. Verify both settings before uploading. Stop if either is unavailable.</p>
+<label><input type="checkbox" id="all"> I selected <b>all available search targets</b>, including any institutional database.</label>
+<label><input type="checkbox" id="none"> I explicitly chose <b>No Repository</b> under “Submit papers to”.</label>
+<p>Upload the selected paper directly in Turnitin and confirm submission there. This button only records your progress.</p>
+<button id="mark">I submitted manually</button></section>
+<section><h2><i>03</i> Collect reports</h2>
+<p>Download the real PDFs from Turnitin and match each to the active paper. This desk checks file markers only and cannot verify authenticity or scores.</p>
+<div class="grid"><label>Similarity report<input type="file" id="sim" accept=".pdf"><small id="sname"></small></label><label>AI writing report<input type="file" id="ai" accept=".pdf"><small id="aname"></small></label></div>
+<label><input id="skip" type="checkbox"> AI report unavailable · export Similarity only</label>
+<label><input id="original" type="checkbox"> Include original paper in ZIP</label>
+<nav><button id="save">Download ZIP ↓</button><a href="mailto:?subject=Paper%20reports">Compose email ↗</a></nav>
+<p>Attach the downloaded ZIP manually and check the recipient. No files are attached or sent automatically.</p></section></main>
+<footer>Independent organizer. No Turnitin affiliation, account access, automatic submission or report generation.</footer>
+<script>
+const $=id=>document.getElementById(id), list=[], menu=$('cases')
+let c, busy=false
+function clock(){
+ $('clock').textContent=c?.time?'Manually submitted at '+new Date(c.time).toLocaleTimeString()+' · '+Math.floor((Date.now()-c.time)/60000)+' min elapsed. Check Turnitin after 10–20 min. Timing varies and availability is unknown.':''
+}
+setInterval(clock,10000)
+function draw(){
+ document.querySelector('main').hidden=!c
+ if(!c)return
+ menu.replaceChildren(...list.map((x,i)=>new Option((i+1)+' · '+x.paper.name,i)))
+ menu.selectedIndex=list.indexOf(c)
+ for(const k of ['all','none','original','skip'])$(k).checked=!!c[k]
+ $('all').disabled=$('none').disabled=!!c.time
+ $('mark').disabled=!!c.time||!c.all||!c.none
+ $('mark').textContent=c.time?'Recorded manually ✓':'I submitted manually'
+ $('sim').disabled=$('original').disabled=!c.time
+ $('ai').disabled=!c.time||!!c.skip
+ $('skip').disabled=!c.time||!!c.ai
+ $('sname').textContent=c.sim?.name||'No PDF imported'
+ $('aname').textContent=c.ai?.name||(c.skip?'Unavailable':'No PDF imported')
+ const ready=c.sim&&(c.ai||c.skip)
+ $('save').disabled=!ready
+ $('status').textContent=!c.time?'Ready locally · not submitted':ready?(c.skip?'Similarity only':'Both reports imported')+' · ready to export':c.sim?'Similarity imported · waiting for AI':c.ai?'AI imported · waiting for Similarity':'Waiting for manual report import'
+ clock()
+}
+menu.onchange=()=>{c=list[menu.selectedIndex];draw()}
+$('remove').onclick=()=>{if(confirm('Clear this case and its files from the desk?')){list.splice(list.indexOf(c),1);c=list.at(-1);draw()}}
+for(const k of ['all','none','original','skip'])$(k).onchange=()=>{c[k]=$(k).checked;draw()}
+$('mark').onclick=()=>{c.time=Date.now();draw()}
+async function add(k,f){
+ if(!f||busy)return
+ busy=true
+ const x=c
+ $('error').textContent=''
+ try{
+ if(!/\.pdf$/i.test(f.name)||f.size>50000000||!/^%PDF-\d\.\d/.test(await f.slice(0,8).text())||!(await f.slice(-2048).text()).includes('%%EOF'))throw Error('Choose a PDF with valid start and end markers, up to 50 MB.')
+ if(k==='paper'){c={paper:f};list.push(c)}
+ else{
+ if(x!==c||!x?.time||$(k).disabled)throw Error('Select the correct case and try again.')
+ for(const key of ['paper','sim','ai']){
+ const other=x[key]
+ if(key!==k&&other?.size===f.size){
+ const a=new Uint8Array(await f.arrayBuffer()),b=new Uint8Array(await other.arrayBuffer())
+ if(a.every((v,i)=>v===b[i]))throw Error('This PDF is already in another slot. Choose the correct report.')
+ }}
+ if(x!==c||$(k).disabled)throw Error('Case changed. Try again.')
+ x[k]=f
+ }
+ draw()
+ }catch(e){$('error').textContent=e.message}finally{busy=false}
+}
+for(const k of ['paper','sim','ai'])$(k).onchange=e=>{add(k,e.target.files[0]);e.target.value=''}
+const zone=$('drop')
+zone.ondragover=e=>{e.preventDefault();zone.classList.add('over')}
+zone.ondragleave=()=>zone.classList.remove('over')
+zone.ondrop=e=>{e.preventDefault();zone.ondragleave();if(e.dataTransfer.files.length===1)add('paper',e.dataTransfer.files[0]);else $('error').textContent='Drop one paper at a time.'}
+window.onbeforeunload=e=>{if(list.length){e.preventDefault();e.returnValue=true}}
+// ZIP store method, little-endian headers and CRC32.
+const table=Array.from({length:256},(_,n)=>{for(let i=0;i<8;i++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n})
+const u=n=>[n&255,(n>>>8)&255], d=n=>[...u(n),...u(n>>>16)]
+async function archive(entries){
+ const parts=[],dir=[]
+ let offset=0
+ for(const [name,file] of entries){
+ const data=new Uint8Array(await file.arrayBuffer()), label=new TextEncoder().encode(name)
+ let crc=-1
+ for(const b of data)crc=table[(crc^b)&255]^(crc>>>8)
+ const h=[...u(20),...u(0),...u(0),...u(0),...u(33),...d(~crc),...d(data.length),...d(data.length),...u(label.length),0,0]
+ const local=new Uint8Array([...d(0x04034b50),...h,...label])
+ parts.push(local,data)
+ dir.push(...d(0x02014b50),...u(20),...h,...d(0),...d(0),...u(0),...d(offset),...label)
+ offset+=local.length+data.length
+ }
+ return new Blob([...parts,new Uint8Array([...dir,...d(0x06054b50),...d(0),...u(entries.length),...u(entries.length),...d(dir.length),...d(offset),0,0])],{type:'application/zip'})
+}
+$('save').onclick=async()=>{
+ const x=c, entries=[['Similarity.pdf',x.sim]]
+ if(x.ai)entries.push(['AI-Writing.pdf',x.ai])
+ if(x.original)entries.push(['Original.pdf',x.paper])
+ try{
+ const blob=await archive(entries)
+ if(x!==c)return
+ const a=document.createElement('a')
+ a.download=(x.paper.name.slice(0,-4).replace(/[^a-z0-9_-]+/gi,'_').slice(0,80)||'Paper')+'-reports.zip'
+ a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+ }catch{$('error').textContent='Export failed. Check available memory and try again.'}
+}
+</script></html>

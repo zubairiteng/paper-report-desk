@@ -1,0 +1,22 @@
+# Paper Report Desk
+
+Open index.html directly in a modern browser or serve it as a static site. No build, app server, tracking, remote dependencies or account setup. An independent manual organizer for authorized instructors.
+
+1. Select or drop one paper PDF per case. Use the case menu to switch papers.
+2. Follow the [official Quick Submit instructions](https://guides.turnitin.com/hc/en-us/articles/22046016193165-Quick-submit). Select every available database and explicitly select No Repository. Stop if unavailable. Upload directly on Turnitin and confirm manually, then record that action here.
+3. The timer is advisory. Check your inbox on Turnitin manually. Download the Similarity and AI writing reports there and select each in the correct slot. If unavailable, mark AI unavailable. Choosing another file replaces that slot.
+4. Export the ZIP. The original is excluded unless checked. Compose opens your mail client. Manually attach the archive and verify the recipient and permission to share.
+
+## Privacy and limits
+
+Only generic source belongs in the public repository. Never commit papers, reports or credentials. The host receives ordinary page requests. The desk keeps File references in tab memory only and never uploads PDFs. Reload or clear cases to discard them. Downloaded files remain on your device. Use a trusted device. External links open independent services. No Repository concerns indexing and does not guarantee zero retention.
+
+50 MB per file is a local limit. ZIP export needs free memory. Extension and PDF header/trailer checks cannot detect all corruption, malicious files, mismatched papers, report authenticity or service eligibility. Only use trusted PDFs. No scores are inferred. No automatic email, scraping, polling or Turnitin connection.
+
+## Testing
+
+Install Python, Playwright for Python, ReportLab and Edge, then run python test_desk.py from this directory. An optional first argument accepts a deployed URL. Synthetic blank sample documents with text are created in memory. Tests check gates, invalid and duplicate files, case switching, mobile width, network requests and archive bytes.
+
+## Future integration
+
+Only with institutional approval, a licensed [TCA configuration](https://developers.turnitin.com/turnitin-core-api/best-practice/exposing-tca-settings) and authenticated private backend. Keep keys server-side. Confirm approved non-indexing maps to No Repository, verify all enabled search repositories and fail closed if unavailable. Review consent, access controls, retention and deletion before handling documents. Use supported status events and authorized report endpoints only. [AI writing access](https://helpcenter.turnitin.com/hc/en-us/articles/49302416618637-How-do-I-display-and-access-the-AI-Writing-score-in-a-custom-API-integration) remains instructor viewer/manual download with no direct TCA AI score retrieval.
