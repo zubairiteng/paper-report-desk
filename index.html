@@ -7,27 +7,33 @@
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1000px;padding:0 5% 60px;background:#f4f6f3;color:#172f34;font:16px/1.55 system-ui}header,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding:22px 0;border-bottom:1px solid #ccd8d3}small,summary{color:#14665c;font-weight:650}h1{font:normal clamp(34px,5vw,54px) Georgia;margin:35px 0 0;letter-spacing:-1px}p{color:#496165;margin:10px 0 20px}section,aside{background:white;border:1px solid #d7e1dd;border-radius:18px;padding:clamp(16px,3vw,30px);margin:18px 0;box-shadow:0 5px 12px #19393805}aside{background:#16383c;color:white}h2{font-size:20px;margin:0 0 14px}i{font: bold 13px monospace;background:#e4f4ee;color:#126057;padding:7px;border-radius:8px;margin-right:10px}button,select,.pick{font:inherit;font-weight:600;cursor:pointer;border:0;border-radius:10px;padding:11px 16px;background:#10685e;color:white;max-width:100%}button:disabled{background:#dde4e3;color:#566968;cursor:default}select,#remove{background:#eff6f3;color:#174345}a{color:#11665d;font-weight:600}label{display:block;margin:14px 0}input{accent-color:#12695f;max-width:100%;font:inherit}input[type=checkbox]{width:18px;height:18px;vertical-align:middle}#drop{padding:30px 10px;text-align:center;border:2px dashed #7faca3;background:#f1faf6;border-radius:12px}#drop.over{background:#ccefe2}#drop label{display:inline-block}#paper{position:absolute;opacity:0;width:1px}#drop:focus-within{outline:3px solid orange}#status{display:block;color:#a7efd7;margin-top:15px}#error{position:sticky;top:5px;background:#ffe4dd;color:#852f1a;border-radius:10px}#error:not(:empty){padding:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}.grid label{background:#f4f7f6;padding:15px;border-radius:12px;overflow-wrap:anywhere}.grid input{display:block;margin:12px 0;font-size:14px}footer{font-size:14px;color:#506564}summary{cursor:pointer}
 body{max-width:820px}#filename{overflow-wrap:anywhere}#launch,#save,#mark{width:100%;padding:14px}#drop{padding:12px}details{margin:16px 0}summary{padding:6px}#status{color:#14665c}#clock{font-size:14px}.grid label{border:2px dashed #bdcfca}.grid label.over{border-color:#14665c}#prep h2{margin-top:22px}#prep p{font-size:14px;margin-bottom:0}
-</style>
+#warning:not(:empty){padding:14px;background:#fff0ca;color:#663800;margin-top:10px;border-radius:8px}#verify{border-top:5px solid #10685e}li{margin-bottom:10px}#limits{font-size:14px}#repeat{margin-top:14px}</style>
 <header><b>▤ &nbsp; Paper Report Desk</b><small>● &nbsp; Local session</small></header>
 <div id="error" role="alert"></div>
 <section>
 <div id="start"><h2><i>1</i> Choose a paper</h2>
-<div id="drop"><label class="pick" for="paper">Choose PDF</label><input id="paper" type="file" accept=".pdf"><br><small>or drop a PDF here · up to 50 MB</small></div></div>
+<div id="drop"><label class="pick" for="paper">Choose Word or PDF</label><input id="paper" type="file" accept=".pdf,.doc,.docx"><br><small>Drop a .doc, .docx or .pdf here · 200 MB local limit</small></div></div>
 <strong id="filename"></strong>
+<div id="warning" role="alert"></div>
+<p id="limits">Files stay in this tab. Turnitin requires files under 100 MB for <a target="_blank" rel="noopener" href="https://guides.turnitin.com/hc/en-us/articles/22047038689037-File-requirements-for-submitting-your-assignment-to-Turnitin">Similarity</a> and <a target="_blank" rel="noopener" href="https://guides.turnitin.com/hc/en-us/articles/28234943089933-File-requirements-for-an-AI-Writing-Report">AI reports</a>.</p>
 <div id="prep"><h2><i>2</i> Confirm No Repository</h2>
 <label><input type="checkbox" id="plan" disabled> I’ll select <b>No Repository</b> and <b>all available search sources</b> in Turnitin.</label>
 <button id="launch" disabled>Open Turnitin ↗</button>
-<p>Sign in on the new tab. Your PDF stays here. Choose it again and submit it yourself in Quick Submit.</p></div>
+<p>This opens sign-in only. After signing in, you must upload and submit the file yourself in Quick Submit. This desk cannot see your sign-in or retrieve reports.</p></div>
 <div id="tracking" hidden><strong id="status" role="status"></strong><div id="clock"></div></div>
 <details id="manage" hidden><summary>Manage papers</summary><nav><select aria-label="Active paper" id="cases"></select><button id="remove">Clear case</button><button id="more">Add paper</button></nav></details>
 </section>
 <main hidden>
-<section id="verify"><h2><i>3</i> Submit in Turnitin</h2>
-<p>Open Quick Submit → Submit. Set both options below before uploading. Stop if either is unavailable. Submit there, then return here.</p>
+<section id="verify"><h2><i>3</i> Signed in? Submit the paper yourself</h2>
+<b>Signing in does not send your file.</b>
+<ol><li>In Turnitin, go to <b>Quick Submit → Submit</b>.</li>
+<li>Choose <b>No Repository</b> and <b>all available search sources</b> there. Stop if either is unavailable.</li>
+<li>Select <strong id="manual"></strong> on your device, upload it and confirm submission in Turnitin.</li>
+<li>Return here to record submission. When ready, download the reports from Turnitin and bring them back here.</li></ol>
 <label><input type="checkbox" id="none"> I chose <b>No Repository</b> in Turnitin.</label>
 <label><input type="checkbox" id="all"> I selected <b>all available search sources</b> in Turnitin.</label>
 <button id="mark">I submitted manually</button>
-<details><summary>Need help?</summary><a href="https://guides.turnitin.com/hc/en-us/articles/22046016193165-Quick-submit" target="_blank" rel="noopener">Quick Submit guide ↗</a></details></section>
+<button id="repeat">Reopen Turnitin ↗</button><details><summary>Need help?</summary><a href="https://guides.turnitin.com/hc/en-us/articles/22046016193165-Quick-submit" target="_blank" rel="noopener">Quick Submit guide ↗</a></details></section>
 <section id="reports" hidden><h2><i>4</i> Add your reports</h2>
 <p>Download the real PDFs from Turnitin. Drop each below or choose a file. Check they match this paper. The desk only checks PDF markers.</p>
 <div class="grid"><label>Similarity report<input type="file" id="sim" accept=".pdf"><small id="sname"></small></label><label>AI writing report<input type="file" id="ai" accept=".pdf"><small id="aname"></small></label></div>
@@ -48,10 +54,14 @@ function draw(){
  $('start').hidden=!!c
  $('filename').textContent=c?'✓ '+c.paper.name:''
  $('manage').hidden=$('tracking').hidden=!c
- $('prep').hidden=!!c?.time
- $('plan').disabled=!c||!!c.opened
+ $('prep').hidden=!!c?.opened
+ $('manual').textContent=c?.paper.name||''
+ const large=c?.paper.size>=100000000
+ $('warning').textContent=(large?'Local only. Reduce the file to under 100 MB and choose the smaller copy via Manage papers → Add paper before submitting. ':'')+
+ (/\.doc$/i.test(c?.paper.name||'')?'DOC supports Similarity only. For AI, save as DOCX or PDF and choose that copy before submitting.':'')
+ $('plan').disabled=!c||large||!!c.opened
  $('plan').checked=!!c?.plan
- $('launch').disabled=!c?.plan
+ $('launch').disabled=large||!c?.plan
  $('verify').hidden=!!c?.time
  $('reports').hidden=!c?.time
  if(!c){save.disabled=true;return}
@@ -68,12 +78,12 @@ function draw(){
  $('aname').textContent=c.ai?.name||(c.skip?'Unavailable':'No PDF imported')
  const ready=c.sim&&(c.ai||c.skip)
  $('save').disabled=!ready
- $('status').textContent=!c.time?'Ready locally · not submitted':ready?(c.skip?'Similarity only':'Both reports imported')+' · ready to export':c.sim?'Similarity imported · waiting for AI':c.ai?'AI imported · waiting for Similarity':'Waiting for manual report import'
+ $('status').textContent=!c.time?'Staged in this tab · Desk has sent nothing':ready?(c.skip?'Similarity only':'Both reports imported')+' · ready to export':c.sim?'Similarity imported · waiting for AI':c.ai?'AI imported · waiting for Similarity':'Waiting for manual report import'
  clock()
 }
 $('more').onclick=()=>$('paper').click()
 $('plan').onchange=()=>{c.plan=$('plan').checked;draw()}
-$('launch').onclick=()=>{
+$('repeat').onclick=$('launch').onclick=()=>{
  if(!c?.plan)return
  window.open('https://www.turnitin.com/login_page.asp','_blank','noopener,noreferrer')
  c.opened=true; draw()
@@ -83,21 +93,33 @@ menu.onchange=()=>{c=list[menu.selectedIndex];draw()}
 $('remove').onclick=()=>{if(confirm('Clear this case and its files from the desk?')){list.splice(list.indexOf(c),1);c=list.at(-1);draw()}}
 for(const k of ['all','none','original','skip'])$(k).onchange=()=>{c[k]=$(k).checked;draw()}
 $('mark').onclick=()=>{c.time=Date.now();draw()}
+async function equalFiles(a,b){
+ for(let i=0;i<a.size;i+=1048576){
+  const [x,y]=await Promise.all([a,b].map(async f=>new Uint8Array(await f.slice(i,i+1048576).arrayBuffer())))
+  if(x.some((v,j)=>v!==y[j]))return false
+ }
+ return true
+}
 async function add(k,f){
  if(!f||busy)return
  busy=true
  const x=c
  $('error').textContent=''
  try{
- if(!/\.pdf$/i.test(f.name)||f.size>50000000||!/^%PDF-\d\.\d/.test(await f.slice(0,8).text())||!(await f.slice(-2048).text()).includes('%%EOF'))throw Error('Choose a PDF with valid start and end markers, up to 50 MB.')
+ if(f.size>200000000)throw Error('Choose a file up to 200 MB for local staging.')
+ const ext=f.name.split('.').pop().toLowerCase()
+ const head=new Uint8Array(await f.slice(0,8).arrayBuffer())
+ const starts=(...bytes)=>bytes.every((v,i)=>head[i]===v)
+ if(!f.name.includes('.')||!(ext==='pdf'&&/^%PDF-\d\.\d/.test(new TextDecoder().decode(head))&&(await f.slice(-2048).text()).includes('%%EOF')||
+ k==='paper'&&(ext==='doc'&&starts(208,207,17,224,161,177,26,225)||ext==='docx'&&starts(80,75,3,4)&&(await f.slice(-65557).text()).includes('word/document.xml'))))
+ throw Error(k==='paper'?'Choose a recognized Word (.doc or .docx) or PDF file.':'Reports must be PDFs.')
  if(k==='paper'){$('manage').open=false;$('extras').open=false;c={paper:f};list.push(c)}
  else{
  if(x!==c||!x?.time||$(k).disabled)throw Error('Select the correct case and try again.')
  for(const key of ['paper','sim','ai']){
  const other=x[key]
  if(key!==k&&other?.size===f.size){
- const a=new Uint8Array(await f.arrayBuffer()),b=new Uint8Array(await other.arrayBuffer())
- if(a.every((v,i)=>v===b[i]))throw Error('This PDF is already in another slot. Choose the correct report.')
+ if(await equalFiles(f,other))throw Error('This PDF is already in another slot. Choose the correct report.')
  }}
  if(x!==c||$(k).disabled)throw Error('Case changed. Try again.')
  x[k]=f
@@ -114,7 +136,7 @@ for(const k of ['paper','sim','ai']){
   e.preventDefault();zone.ondragleave()
   if($(k).disabled)return
   if(e.dataTransfer.files.length===1)add(k,e.dataTransfer.files[0])
-  else $('error').textContent='Drop one PDF at a time.'
+  else $('error').textContent='Drop one file at a time.'
  }
 }
 window.onbeforeunload=e=>{if(list.length){e.preventDefault();e.returnValue=true}}
@@ -125,26 +147,31 @@ async function archive(entries){
  const parts=[],dir=[]
  let offset=0
  for(const [name,file] of entries){
- const data=new Uint8Array(await file.arrayBuffer()), label=new TextEncoder().encode(name)
+ const label=new TextEncoder().encode(name)
  let crc=-1
- for(const b of data)crc=table[(crc^b)&255]^(crc>>>8)
- const h=[...u(20),...u(0),...u(0),...u(0),...u(33),...d(~crc),...d(data.length),...d(data.length),...u(label.length),0,0]
+ const reader=file.stream().getReader()
+ while(true){
+  const {value,done}=await reader.read()
+  if(done)break
+  for(const b of value)crc=table[(crc^b)&255]^(crc>>>8)
+ }
+ const h=[...u(20),...u(0),...u(0),...u(0),...u(33),...d(~crc),...d(file.size),...d(file.size),...u(label.length),0,0]
  const local=new Uint8Array([...d(0x04034b50),...h,...label])
- parts.push(local,data)
+ parts.push(local,file)
  dir.push(...d(0x02014b50),...u(20),...h,...d(0),...d(0),...u(0),...d(offset),...label)
- offset+=local.length+data.length
+ offset+=local.length+file.size
  }
  return new Blob([...parts,new Uint8Array([...dir,...d(0x06054b50),...d(0),...u(entries.length),...u(entries.length),...d(dir.length),...d(offset),0,0])],{type:'application/zip'})
 }
 $('save').onclick=async()=>{
  const x=c, entries=[['Similarity.pdf',x.sim]]
  if(x.ai)entries.push(['AI-Writing.pdf',x.ai])
- if(x.original)entries.push(['Original.pdf',x.paper])
+ if(x.original)entries.push(['Original.'+x.paper.name.split('.').pop().toLowerCase(),x.paper])
  try{
  const blob=await archive(entries)
  if(x!==c)return
  const a=document.createElement('a')
- a.download=(x.paper.name.slice(0,-4).replace(/[^a-z0-9_-]+/gi,'_').slice(0,80)||'Paper')+'-reports.zip'
+ a.download=(x.paper.name.slice(0,x.paper.name.lastIndexOf('.')).replace(/[^a-z0-9_-]+/gi,'_').slice(0,80)||'Paper')+'-reports.zip'
  a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
  }catch{$('error').textContent='Export failed. Check available memory and try again.'}
 }

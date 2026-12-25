@@ -4,6 +4,14 @@ from io import BytesIO
 from pathlib import Path
 from zipfile import ZipFile
 import sys
+from tempfile import TemporaryDirectory
+# Synthetic Word container fixtures, no personal documents.
+doc=bytes.fromhex("d0cf11e0a1b11ae1")+bytes(504)
+buf=BytesIO()
+with ZipFile(buf,'w') as z:
+ z.writestr('word/document.xml','<document/>')
+docx=buf.getvalue()
+
 def sample(i):
  b=BytesIO()
  a=Canvas(b);a.drawString(72,720,'Synthetic sample '+str(i));a.save()
@@ -32,6 +40,9 @@ with sync_playwright() as pw:
  assert p.is_disabled('#mark') and p.is_disabled('#sim')
  p.check('#all');assert p.is_disabled('#mark')
  p.check('#none');p.click('#mark')
+ p.set_input_files('#sim',dict(name='x.docx',mimeType='application/octet-stream',buffer=docx))
+ p.wait_for_function("document.querySelector('#error').textContent.includes('PDFs')")
+ assert p.is_disabled('#save')
  p.set_input_files('#sim',files[0]);p.wait_for_selector('#error:not(:empty)')
  assert p.is_disabled('#save')
  p.set_input_files('#sim',files[1]);p.wait_for_function("document.querySelector('#sname').textContent==='1.pdf'")
@@ -56,4 +67,35 @@ with sync_playwright() as pw:
  assert not p.is_visible('#reports') and not p.is_checked('#plan')
  p.click('#manage summary');p.select_option('#cases','0');assert p.is_enabled('#save')
  print(requests);assert len(requests)==1
+ assert 'Signed in?' in p.locator('#verify').text_content()
+ with TemporaryDirectory() as tmp:
+  for size in (99999999,100000000,200000000,200000001):
+   path=Path(tmp)/f'{size}.pdf'
+   with path.open('wb') as f:
+    f.write(b'%PDF-1.7');f.seek(size-5);f.write(b'%%EOF')
+   p.set_input_files('#paper',path)
+   if size>200000000:
+    p.wait_for_function("document.querySelector('#error').textContent.includes('200 MB')")
+    assert '200000000.pdf' in p.inner_text('#filename')
+   else:
+    p.locator('#filename').filter(has_text=path.name).wait_for()
+    assert p.is_disabled('#plan')==(size>=100000000)
+    assert ('under 100 MB' in p.inner_text('#warning'))==(size>=100000000)
+   print('Boundary passed',size)
+  for ext,data in [('doc',doc),('docx',docx)]:
+   name='sample.'+ext
+   p.set_input_files('#paper',dict(name=name,mimeType='application/octet-stream',buffer=data))
+   p.locator('#filename').filter(has_text=name).wait_for()
+   assert ('Similarity only' in p.inner_text('#warning'))==(ext=='doc')
+   p.check('#plan');p.click('#launch')
+   assert p.inner_text('#manual')==name
+   p.check('#all');p.check('#none');p.click('#mark')
+   p.set_input_files('#sim',files[1]);p.check('#skip')
+   if not p.is_visible('#original'):p.click('#extras summary')
+   p.check('#original')
+   with p.expect_download() as dl:p.click('#save')
+   assert dl.value.suggested_filename=='sample-reports.zip'
+   with ZipFile(dl.value.path()) as z:assert z.read('Original.'+ext)==data
+   print('Word passed',ext)
+ assert len(requests)==1
  browser.close()
