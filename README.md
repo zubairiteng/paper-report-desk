@@ -1,5 +1,9 @@
 # Paper Report Desk
 
+For the live Edge controller, private upload portal and Gmail option see [Live setup](LIVE.md). The following instructions cover the separate manual mode.
+
+## Manual mode
+
 Open index.html directly in a modern browser or serve it as a static site. No build, app server, tracking, remote dependencies or account setup. An independent manual organizer for authorized instructors.
 
 1. Select or drop one Word (.doc or .docx) or PDF paper per case. Confirm your plan and click Open Turnitin to sign in separately. The PDF stays here. Manage papers lets you add or switch papers.
@@ -23,3 +27,4 @@ Install Python, Playwright for Python, ReportLab and Edge, then run python test_
 
 Only with institutional approval, a licensed [TCA configuration](https://developers.turnitin.com/turnitin-core-api/best-practice/exposing-tca-settings) and authenticated private backend. Keep keys server-side. Confirm approved non-indexing maps to No Repository, verify all enabled search repositories and fail closed if unavailable. Review consent, access controls, retention and deletion before handling documents. Use supported status events and authorized report endpoints only. [AI writing access](https://helpcenter.turnitin.com/hc/en-us/articles/49302416618637-How-do-I-display-and-access-the-AI-Writing-score-in-a-custom-API-integration) remains instructor viewer/manual download with no direct TCA AI score retrieval.
 Edge staging tests use synthetic PDF marker fixtures at 99,999,999, 100,000,000, 200,000,000 and 200,000,001 bytes, plus DOC and DOCX container fixtures. They verify the local cap, provider warning, report restrictions and original bytes in ZIP. Sign-in is stubbed. These tests do not establish Turnitin eligibility.
+

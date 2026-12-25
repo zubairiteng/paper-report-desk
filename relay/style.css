@@ -1,0 +1,29 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#f5f6f0;color:#162f2c;font:16px/1.5 system-ui,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;max-width:1000px;margin:auto;padding:22px clamp(12px,4vw,40px);gap:8px;flex-wrap:wrap}
+.logo{display:inline-block;font:24px/1.35 sans-serif;border-radius:8px;width:34px;text-align:center;background:#13594e;color:white;vertical-align:middle;margin-right:6px}
+#signal{font-size:13px;color:#674922;background:#f9e8cb;border-radius:24px;padding:5px 12px}
+#signal.live{background:#dbf0e3;color:#085844}
+main{width:min(580px,93%);margin:5vh auto}
+section{background:white;border:1px solid #d6ded8;border-radius:22px;box-shadow:0 16px 35px #133a2a09;padding:clamp(20px,5vw,42px)}
+small{letter-spacing:.12em;font-size:11px;font-weight:750;color:#126659}
+h1{letter-spacing:-.035em;font:normal clamp(34px,7vw,47px)/1.15 Georgia,serif;margin:10px 0 18px}
+p,footer{color:#526561;font-size:15px;overflow-wrap:anywhere}
+#drop{position:relative;padding:32px 12px;display:grid;justify-items:center;gap:8px;text-align:center;background:#f5faf8;border:1.5px dashed #78a89c;border-radius:14px;color:#125949;margin:26px 0 16px}
+#drop:hover,#drop:focus-within,#drop.drag{background:#e4f6ed;outline:2px solid #167763}
+#drop span{font-size:13px;color:#536865}
+#filename,#paper{overflow-wrap:anywhere;max-width:100%}
+#file{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+button,input{font:inherit;border-radius:10px;width:100%;padding:13px;border:none}
+button{background:#125949;color:white;font-weight:600;cursor:pointer}
+button:hover:enabled{background:#073b32}
+button:disabled{cursor:default;color:#536e68;background:#e4ede9}
+#key{border:1px solid #849d97;margin-bottom:14px}
+.report{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:16px 0;border-top:1px solid #dae5df;font-weight:600}
+.report button,#lock{font-size:13px;width:auto;padding:10px 14px}
+#lock,#clear{background:transparent;color:#125949;text-decoration:underline}
+#lock{display:block;margin:auto}
+#help:empty,#error:empty{display:none}
+#error{color:#9a3023}
+footer{padding:18px 10px 0;font-size:13px;text-align:center}

@@ -1,0 +1,5 @@
+relay/.private/
+local/
+extension/config.js
+*.pdf
+*.zip
